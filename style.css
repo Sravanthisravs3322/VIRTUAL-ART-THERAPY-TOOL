@@ -1,0 +1,33 @@
+:root{
+  --accent: #4a148c;
+  --accent-2: #6a1b9a;
+  --card-bg: #ffffff;
+  --page-bg: #f5f7fa;
+  --muted: #6b6b6b;
+  --radius: 12px;
+  --shadow: 0 6px 24px rgba(16,24,40,0.06);
+  --max-width: 1200px;
+}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,Arial;background:var(--page-bg);color:#121212;margin:0;padding:20px;display:flex;flex-direction:column;align-items:center}
+header{width:100%;max-width:var(--max-width);display:flex;justify-content:space-between;align-items:center}
+h1{margin:0;color:var(--accent)}
+.header-actions input{padding:6px;border-radius:8px;border:1px solid #e6e6e6;width:360px}
+.header-actions button{background:var(--accent);color:#fff;border:none;padding:6px 10px;border-radius:8px;cursor:pointer}
+main{width:100%;max-width:var(--max-width);display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px}
+@media(min-width:1100px){main{grid-template-columns:1fr 420px}}
+.card{background:var(--card-bg);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+canvas{border:2px solid var(--accent);border-radius:10px;background:#fff;display:block;max-width:100%;height:auto}
+.tools{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.tool-group{display:flex;flex-direction:column;align-items:center;gap:6px}
+button{background:var(--accent);color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+button[disabled]{opacity:.6}
+.status{color:var(--muted);margin-top:8px}
+.preview img{max-width:100%;border-radius:8px;margin-top:10px}
+.journal-list .entry{background:#fafafa;padding:10px;border-radius:8px;border:1px solid #eee;margin-bottom:8px}
+.modal{position:fixed;inset:0;display:grid;place-items:center;background:rgba(0,0,0,0.35);opacity:0;pointer-events:none;transition:opacity .18s}
+.modal[aria-hidden="false"]{opacity:1;pointer-events:auto}
+.modal-content{background:#fff;padding:18px;border-radius:12px;max-width:720px;width:calc(100% - 48px);max-height:85vh;overflow:auto;position:relative}
+.modal-close{position:absolute;right:12px;top:8px;background:transparent;border:none;font-size:20px}
+#vat_toast_container{position:fixed;right:18px;top:18px;display:flex;flex-direction:column;gap:8px;z-index:99999}
+.vat-toast{background:#fff;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)}

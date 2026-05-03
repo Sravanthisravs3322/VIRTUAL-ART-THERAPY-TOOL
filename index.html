@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Virtual Art Therapy — Demo</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="modal-timer.css" />
+</head>
+<body>
+  <header>
+    <h1>🎨 Virtual Art Therapy</h1>
+    <div class="header-actions">
+      <label style="font-size:13px;color:#333;margin-right:8px">API base (served by Flask)</label>
+      <input id="apiUrl" type="text" placeholder="Leave blank to use same origin" />
+      <button id="saveApiUrl">Save</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Create / Upload</h2>
+      <div class="canvas-wrap">
+        <canvas id="drawCanvas" width="1200" height="720" role="img" aria-label="Drawing canvas"></canvas>
+      </div>
+
+      <div class="tools">
+        <div class="tool-group">
+          <label for="colorPicker">Color</label>
+          <input id="colorPicker" type="color" value="#111111" />
+        </div>
+
+        <div class="tool-group">
+          <label for="brushSize">Brush</label>
+          <input id="brushSize" type="range" min="1" max="60" value="6" />
+        </div>
+
+        <div class="tool-group">
+          <button id="undoBtn">Undo</button>
+          <button id="clearCanvas">Clear</button>
+          <button id="downloadDrawing">Download</button>
+          <button id="saveDrawing">Analyze Drawing</button>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <input id="fileInput" type="file" accept="image/*" />
+        <button id="uploadBtn">Upload & Analyze</button>
+        <span id="uploadStatus" class="status"></span>
+      </div>
+
+      <p id="canvasStatus" class="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>Emotion Journal</h2>
+      <textarea id="journalText" rows="6" placeholder="Write how you feel..."></textarea>
+      <div style="margin-top:8px;">
+        <button id="saveJournal">Save Entry</button>
+        <button id="clearJournal">Clear Saved</button>
+      </div>
+
+      <h3 style="margin-top:12px">Entries</h3>
+      <div id="journalList" class="journal-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div id="resultModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button id="closeModal" class="modal-close" aria-label="Close result">×</button>
+      <h3>Analysis Result</h3>
+      <div id="resultBody"></div>
+      <div class="modal-actions">
+        <button id="modalSaveJournal">Save Note to Journal</button>
+        <button id="modalCloseBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="vat_toast_container" aria-live="polite"></div>
+
+  <footer>
+    <small>Privacy note: This tool is for self-reflection and not a clinical diagnosis. In an emergency contact local services.</small>
+  </footer>
+
+  <script src="script.js" type="module"></script>
+</body>
+</html>

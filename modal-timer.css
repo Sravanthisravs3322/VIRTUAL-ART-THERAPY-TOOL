@@ -1,0 +1,6 @@
+:root{--accent:#4a148c;--accent-2:#6a1b9a}
+.vat-modal-timer-controls{margin-top:12px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.vat-timer-desc{font-size:13px;color:#444;margin-bottom:6px}
+.vat-timer-bar-wrap{background:#eee;border-radius:999px;height:8px;overflow:hidden;width:220px}
+#vat_timer_bar{height:100%;width:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width 300ms linear;transform-origin:left}
+.vat-btn{background:var(--accent);color:#fff;border:none;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:13px}
